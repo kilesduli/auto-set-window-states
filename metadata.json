@@ -1,0 +1,12 @@
+{
+  "name": "Auto set window states",
+  "description": "Auto set window states(on top, on visiable workspace, window positions) when app launched",
+  "uuid": "auto-set-window-states@kilesduli",
+  "gettext-domain": "auto-set-window-states@kilesduli",
+  "settings-schema": "org.gnome.shell.extensions.auto-set-window-states",
+  "shell-version": [
+    "47",
+    "48"
+  ],
+  "version": "1.0.0"
+}

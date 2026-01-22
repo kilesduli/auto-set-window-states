@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+    <schema id="org.gnome.shell.extensions.auto-set-window-states" path="/org/gnome/shell/extensions/auto-set-window-states/">
+        <key name="application-rules" type="aa{sv}">
+            <default>[]</default>
+            <summary>Application-based Window Rules</summary>
+            <description>List of rules that define window states (sticky, above, position, size) for specific applications identified by their application ID.</description>
+        </key>
+        <key name="pattern-rules" type="aa{sv}">
+            <default>[]</default>
+            <summary>Pattern-based Window Rules</summary>
+            <description>List of rules that define window states (sticky, above) based on pattern matching against window properties like WM_CLASS or window title.</description>
+        </key>
+    </schema>
+</schemalist>

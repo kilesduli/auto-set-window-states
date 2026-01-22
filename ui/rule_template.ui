@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface domain="auto-set-window-states@kilesduli">
+  <!-- Template for rule widget -->
+  <template class="RuleTemplate" parent="AdwExpanderRow">
+    <property name="title">Rule Template</property>
+    <property name="subtitle">Template for rules</property>
+    <child type="suffix">
+      <object class="GtkButton" id="remove_button">
+        <property name="icon-name">user-trash-symbolic</property>
+        <property name="halign">center</property>
+        <property name="valign">center</property>
+        <property name="visible">false</property>
+        <style>
+          <class name="circular"/>
+          <class name="flat"/>
+          <class name="destructive-action"/>
+        </style>
+      </object>
+    </child>
+
+    <child>
+      <object class="RestoreChooserRow" id="restore_chooser_row"/>
+    </child>
+
+    <child>
+      <object class="AdwActionRow" id="pattern_row">
+        <property name="title" translatable="yes">Pattern</property>
+        <property name="subtitle" translatable="yes">Regular expression to match window title or class</property>
+        <property name="activatable-widget">pattern_entry</property>
+        <child type="suffix">
+          <object class="GtkEntry" id="pattern_entry">
+            <property name="placeholder-text" translatable="yes">Enter regex pattern...</property>
+            <property name="hexpand">true</property>
+          </object>
+        </child>
+      </object>
+    </child>
+
+    <child>
+      <object class="AdwComboRow" id="type_row">
+        <property name="title" translatable="yes">Match Type</property>
+        <property name="subtitle" translatable="yes">What to match the pattern against</property>
+        <property name="model">
+          <object class="GtkStringList" id="type_model">
+            <items>
+              <item translatable="yes">Window Class</item>
+              <item translatable="yes">Window Title</item>
+            </items>
+          </object>
+        </property>
+      </object>
+    </child>
+
+    <child>
+      <object class="AdwSwitchRow" id="sticky_row">
+        <property name="title" translatable="yes">Sticky</property>
+        <property name="subtitle" translatable="yes">Show window on all workspaces</property>
+      </object>
+    </child>
+
+    <child>
+      <object class="AdwSwitchRow" id="above_row">
+        <property name="title" translatable="yes">Always on Top</property>
+        <property name="subtitle" translatable="yes">Keep window above other windows</property>
+      </object>
+    </child>
+  </template>
+</interface>

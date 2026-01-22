@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface domain="auto-set-window-states@kilesduli">
+  <template class="RestoreChooserRow" parent="AdwActionRow">
+    <property name="title" translatable="yes">Restore Window</property>
+    <property name="subtitle" translatable="yes">Restore the app to the saved workspace</property>
+    <property name="activatable-widget">restore_option_choose</property>
+
+    <child>
+      <object class="GtkBox">
+        <property name="valign">center</property>
+        <property name="hexpand">false</property>
+        <style>
+          <class name="linked" />
+        </style>
+
+        <child>
+          <object class="GtkDropDown" id="restore_option_choose">
+            <property name="valign">center</property>
+            <property name="hexpand">true</property>
+            <property name="model">
+              <object class="GtkStringList" id="restore_option">
+                <items>
+                  <item translatable="yes">Disable</item>
+                  <item translatable="yes">Window Position</item>
+                  <item translatable="yes">Workspace</item>
+                  <item translatable="yes">Both</item>
+                </items>
+              </object>
+            </property>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkButton" id="save_window_info_button">
+            <property name="valign">center</property>
+            <property name="hexpand">true</property>
+            <property name="icon-name">document-save-symbolic</property>
+            <property name="tooltip-text" translatable="yes">Save Current Window Info</property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

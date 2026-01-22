@@ -1,0 +1,17 @@
+{
+    "name": "auto-set-window-states",
+    "description": "Auto set window states(on top, on visiable workspace, window positions) when app launched",
+    "version": "0.0.0",
+    "author": "duli kiles <duli4868@gmail.com>",
+    "license": "GPL-2.0-or-later",
+    "devDependencies": {
+        "eslint": "^9.36.0",
+        "eslint-plugin-jsdoc": "^60.7.1",
+        "typescript": "^5.9.3"
+    },
+    "dependencies": {
+        "@girs/gjs": "4.0.0-beta.38",
+        "@girs/gnome-shell": "^49.0.1"
+    },
+    "sideEffects": false
+}

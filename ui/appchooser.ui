@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface domain="auto-set-window-states@kilesduli">
+  <template class="AppChooserDialog" parent="AdwPreferencesDialog">
+    <property name="title" translatable="yes">Select App</property>
+    <property name="search-enabled">true</property>
+    <child>
+      <object class="AdwPreferencesPage">
+        <child>
+          <object class="AdwPreferencesGroup" id="all_desktop_app_group">
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>
