@@ -147,22 +147,24 @@ export default class AutoSetWindowStatesExtension extends Extension {
 
 
     _applyRuleToWindow(identifier, window, rule) {
-        const configure = window.connect("configure", () => {
-            rule.sticky && window.stick();
-            rule.above && window.make_above();
+        const configure = window.connect("configure", (self, window_config) => {
+            rule.sticky && self.stick();
+            rule.above && self.make_above();
             if (rule.window !== null) {
                 switch (rule.restore_window_option) {
                     case RestoreWindowOption.DISABLE:
                         break;
                     case RestoreWindowOption.WINDOW_POSITION:
-                        window.move_resize_frame(true, rule.window.x, rule.window.y, rule.window.width, rule.window.height);
+                        window_config.set_position(rule.window.x, rule.window.y);
+                        window_config.set_size(rule.window.width, rule.window.height);
                         break;
                     case RestoreWindowOption.WORKSPACE:
-                        change_workspace(window, rule.window.workspace);
+                        change_workspace(self, rule.window.workspace);
                         break;
                     case RestoreWindowOption.BOTH:
-                        window.move_resize_frame(true, rule.window.x, rule.window.y, rule.window.width, rule.window.height);
-                        change_workspace(window, rule.window.workspace);
+                        window_config.set_position(rule.window.x, rule.window.y);
+                        window_config.set_size(rule.window.width, rule.window.height);
+                        change_workspace(self, rule.window.workspace);
                         break;
                 }
             }
