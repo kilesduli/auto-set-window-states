@@ -6,33 +6,66 @@
 
     <child>
       <object class="AdwPreferencesGroup" id="pattern_group">
-        <property name="title" translatable="yes">Pattern group</property>
-        <property name="description" translatable="yes">Set window rules through pattern matching</property>
+        <property name="title" translatable="yes">Sub-window &amp; Pattern Rules</property>
+        <property name="description" translatable="yes">Match runtime child windows or custom window patterns (higher priority than Application rules)</property>
         <property name="header-suffix">
-          <object class="GtkButton" id="add_new_pattern">
-            <property name="halign">start</property>
+          <object class="GtkBox">
+            <property name="spacing">6</property>
             <property name="valign">center</property>
             <child>
-              <object class="GtkBox">
-                <property name="margin-start">12</property>
-                <property name="margin-end">12</property>
+              <object class="GtkButton" id="pick_open_window">
+                <property name="halign">start</property>
+                <property name="valign">center</property>
+                <property name="tooltip-text" translatable="yes">Capture an open window or child window to create a rule</property>
                 <child>
-                  <object class="GtkImage">
-                    <property name="margin-end">6</property>
-                    <property name="icon-name">list-add-symbolic</property>
+                  <object class="GtkBox">
+                    <property name="margin-start">10</property>
+                    <property name="margin-end">10</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="margin-end">6</property>
+                        <property name="icon-name">find-location-symbolic</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Pick window</property>
+                      </object>
+                    </child>
                   </object>
                 </child>
-                <child>
-                  <object class="GtkLabel">
-                    <property name="label" translatable="yes">Add new pattern</property>
-                  </object>
-                </child>
+                <style>
+                  <class name="circular"/>
+                </style>
               </object>
             </child>
-            <style>
-              <class name="circular"/>
-              <class name="suggested-action"/>
-            </style>
+            <child>
+              <object class="GtkButton" id="add_new_pattern">
+                <property name="halign">start</property>
+                <property name="valign">center</property>
+                <child>
+                  <object class="GtkBox">
+                    <property name="margin-start">10</property>
+                    <property name="margin-end">10</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="margin-end">6</property>
+                        <property name="icon-name">list-add-symbolic</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Add pattern</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <style>
+                  <class name="circular"/>
+                  <class name="suggested-action"/>
+                </style>
+              </object>
+            </child>
           </object>
         </property>
       </object>

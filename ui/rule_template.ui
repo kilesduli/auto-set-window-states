@@ -19,20 +19,62 @@
     </child>
 
     <child>
-      <object class="RestoreChooserRow" id="restore_chooser_row"/>
+      <object class="AdwComboRow" id="child_policy_row">
+        <property name="title" translatable="yes">Child Windows</property>
+        <property name="subtitle" translatable="yes">How to handle dialogs and secondary windows spawned by this app</property>
+        <property name="model">
+          <object class="GtkStringList" id="child_policy_model">
+            <items>
+              <item translatable="yes">Ignore (Recommended)</item>
+              <item translatable="yes">Inherit Sticky &amp; Above Only</item>
+              <item translatable="yes">Follow Parent Workspace</item>
+              <item translatable="yes">Apply Full Rule</item>
+            </items>
+          </object>
+        </property>
+      </object>
     </child>
 
     <child>
-      <object class="AdwActionRow" id="pattern_row">
-        <property name="title" translatable="yes">Pattern</property>
-        <property name="subtitle" translatable="yes">Regular expression to match window title or class</property>
-        <property name="activatable-widget">pattern_entry</property>
+      <object class="AdwActionRow" id="parent_app_row">
+        <property name="title" translatable="yes">Parent Application</property>
+        <property name="subtitle" translatable="yes">Optional .desktop ID to limit this rule to one app (empty = any)</property>
+        <property name="activatable-widget">parent_app_entry</property>
         <child type="suffix">
-          <object class="GtkEntry" id="pattern_entry">
-            <property name="placeholder-text" translatable="yes">Enter regex pattern...</property>
-            <property name="hexpand">true</property>
+          <object class="GtkBox">
+            <property name="valign">center</property>
+            <property name="spacing">4</property>
+            <child>
+              <object class="GtkEntry" id="parent_app_entry">
+                <property name="placeholder-text" translatable="yes">Any application</property>
+                <property name="hexpand">true</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="pick_parent_app_button">
+                <property name="icon-name">view-grid-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Choose Parent Application</property>
+              </object>
+            </child>
           </object>
         </child>
+      </object>
+    </child>
+
+    <child>
+      <object class="AdwComboRow" id="scope_row">
+        <property name="title" translatable="yes">Window Scope</property>
+        <property name="subtitle" translatable="yes">Limit whether this rule matches main or runtime child windows</property>
+        <property name="model">
+          <object class="GtkStringList" id="scope_model">
+            <items>
+              <item translatable="yes">Any Window</item>
+              <item translatable="yes">Child / Subsequent Windows Only</item>
+              <item translatable="yes">Dialogs / Transients Only</item>
+              <item translatable="yes">Main Window Only</item>
+            </items>
+          </object>
+        </property>
       </object>
     </child>
 
@@ -45,10 +87,31 @@
             <items>
               <item translatable="yes">Window Class</item>
               <item translatable="yes">Window Title</item>
+              <item translatable="yes">Class Instance</item>
+              <item translatable="yes">Window Role</item>
+              <item translatable="yes">Window Tag (Wayland)</item>
             </items>
           </object>
         </property>
       </object>
+    </child>
+
+    <child>
+      <object class="AdwActionRow" id="pattern_row">
+        <property name="title" translatable="yes">Pattern</property>
+        <property name="subtitle" translatable="yes">Regex pattern (optional when Parent App + Scope are set)</property>
+        <property name="activatable-widget">pattern_entry</property>
+        <child type="suffix">
+          <object class="GtkEntry" id="pattern_entry">
+            <property name="placeholder-text" translatable="yes">Enter regex pattern...</property>
+            <property name="hexpand">true</property>
+          </object>
+        </child>
+      </object>
+    </child>
+
+    <child>
+      <object class="RestoreChooserRow" id="restore_chooser_row"/>
     </child>
 
     <child>

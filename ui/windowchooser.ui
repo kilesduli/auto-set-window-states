@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface domain="auto-set-window-states@kilesduli">
+  <template class="WindowChooserDialog" parent="AdwPreferencesDialog">
+    <property name="title" translatable="yes">Pick Open Window</property>
+    <property name="search-enabled">true</property>
+    <child>
+      <object class="AdwPreferencesPage">
+        <child>
+          <object class="AdwPreferencesGroup" id="open_windows_group">
+            <property name="title" translatable="yes">Currently Open Windows</property>
+            <property name="description" translatable="yes">Select a window or child window to pre-fill a sub-window rule</property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>
