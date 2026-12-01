@@ -267,7 +267,6 @@ export class WindowClassifier {
     constructor() {
         this._tracker = Shell.WindowTracker.get_default();
         this._appSystem = Shell.AppSystem.get_default();
-        this._startupNotification = global.display.get_startup_notification();
 
         /** @type {Map<string, {id: string, appId: string, wmClass: string, timestamp: number, consumed: boolean}>} */
         this._recentStartups = new Map();
@@ -287,13 +286,6 @@ export class WindowClassifier {
     enable() {
         // Seed existing active startup sequences
         this._syncStartupSequences();
-
-        if (this._startupNotification) {
-            const id = this._startupNotification.connect('changed', (_sn, sequence) => {
-                this._recordStartupSequence(sequence);
-            });
-            this._signalIds.push({obj: this._startupNotification, id});
-        }
 
         const trackerSeqId = this._tracker.connect('startup-sequence-changed', (_tracker, sequence) => {
             this._recordStartupSequence(sequence);
